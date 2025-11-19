@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Marksheet Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- University Logo Center -->
+        <div style="text-align:center; margin-bottom:15px;">
+            <img src="logogalgotias.jpg" 
+                 alt="logo" 
+                 style="width:110px;height:110px;object-fit:contain;">
+        </div>
+
+        <h2 style="text-align:center;">Galgotias University</h2>
+
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="name" placeholder="Enter Name">
+        </div>
+
+        <div class="form-group">
+            <label>Father's Name</label>
+            <input type="text" id="fathername" placeholder="Enter Father Name">
+        </div>
+
+        <div class="form-group">
+            <label>Roll Number</label>
+            <input type="text" id="roll" placeholder="Enter Roll Number">
+        </div>
+
+        <div class="form-group">
+            <label>Enrollment Number</label>
+            <input type="text" id="enroll" placeholder="Enter Enrollment Number">
+        </div>
+
+        <div class="form-group">
+            <label>Session</label>
+            <input type="text" id="session" placeholder="Enter Session">
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select id="course">
+                <option selected disabled>Select Course</option>
+                <option value="B.Tech (CSE)">B.Tech (CSE)</option>
+                <option value="B.Tech (IT)">B.Tech (IT)</option>
+                <option value="BCA">BCA</option>
+                <option value="BBA">BBA</option>
+                <option value="MBA">MBA</option>
+                <option value="MCA">MCA</option>
+                <option value="Diploma (CS)">Diploma (CS)</option>
+                <option value="Diploma (EE)">Diploma (EE)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Semester</label>
+            <select id="semester">
+                <option selected disabled>Select Semester</option>
+                <option>I</option><option>II</option><option>III</option><option>IV</option>
+                <option>V</option><option>VI</option><option>VII</option><option>VIII</option>
+            </select>
+        </div>
+
+        <h3>Subject Marks</h3>
+
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Practical (30)</th>
+                    <th>Theory (70)</th>
+                </tr>
+            </thead>
+            <tbody id="subject-table">
+                <script>
+                    const subjects = ["Physics","Chemistry","Math","English","Hindi","Urdu","Arabic","Pharsi","German","French"];
+                    for(let i=0;i<10;i++){
+                        document.write(`
+                            <tr>
+                                <td>
+                                    <select class="sub-name">
+                                        <option disabled selected>Select Subject</option>
+                                        ${subjects.map(s => `<option value="${s}">${s}</option>`).join("")}
+                                    </select>
+                                </td>
+                                <td><input type="number" class="practical" placeholder="Marks"></td>
+                                <td><input type="number" class="theory" placeholder="Marks"></td>
+                            </tr>
+                        `);
+                    }
+                </script>
+            </tbody>
+        </table>
+
+        <button onclick="generatePDF()" class="btn">Print Result</button>
+
+    </div> <!-- container end -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

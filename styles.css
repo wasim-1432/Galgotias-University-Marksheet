@@ -1,0 +1,71 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3ff;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 480px;
+    background: white;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+h2, h3 {
+    text-align: center;
+    color: #003399;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.marks-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+.marks-table th {
+    background: #003399;
+    color: white;
+    padding: 8px;
+    text-align: center;
+}
+
+.marks-table td {
+    border: 1px solid #ccc;
+    padding: 7px;
+    text-align: center;
+}
+
+.btn {
+    width: 100%;
+    background: #003399;
+    color: white;
+    padding: 13px;
+    font-size: 17px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #002a78;
+}
